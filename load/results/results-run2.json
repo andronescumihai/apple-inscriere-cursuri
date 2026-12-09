@@ -1,0 +1,212 @@
+{
+  "environment": {
+    "date": "2026-12-09T08:24:23.555Z",
+    "node": "v22.23.5",
+    "platform": "linux 6.18.44-fc-v1422",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz x2",
+    "memoryGb": 8,
+    "durationSeconds": 15,
+    "users": 100
+  },
+  "seed": {
+    "students": 10001,
+    "courses": 300,
+    "enrollments": 14153
+  },
+  "results": {
+    "baseline": [
+      {
+        "connections": 10,
+        "requests": 6480,
+        "throughput": 432,
+        "p50": 22,
+        "p95": 36,
+        "p99": 44,
+        "listP95": 34,
+        "errors": 0,
+        "errorRate": 0,
+        "statuses": {
+          "200": 6167,
+          "201": 260,
+          "409": 53
+        },
+        "cpuAvg": 101,
+        "rssMaxMb": 278,
+        "phase": "nivel"
+      },
+      {
+        "connections": 50,
+        "requests": 5578,
+        "throughput": 372,
+        "p50": 132,
+        "p95": 193,
+        "p99": 217,
+        "listP95": 170,
+        "errors": 0,
+        "errorRate": 0,
+        "statuses": {
+          "200": 5298,
+          "201": 221,
+          "409": 59
+        },
+        "cpuAvg": 104,
+        "rssMaxMb": 290,
+        "phase": "nivel"
+      },
+      {
+        "connections": 100,
+        "requests": 4736,
+        "throughput": 316,
+        "p50": 313,
+        "p95": 429,
+        "p99": 506,
+        "listP95": 367,
+        "errors": 0,
+        "errorRate": 0,
+        "statuses": {
+          "200": 4485,
+          "201": 207,
+          "409": 44
+        },
+        "cpuAvg": 105,
+        "rssMaxMb": 311,
+        "phase": "nivel"
+      },
+      {
+        "connections": 200,
+        "requests": 4360,
+        "throughput": 291,
+        "p50": 662,
+        "p95": 967,
+        "p99": 1184,
+        "listP95": 764,
+        "errors": 0,
+        "errorRate": 0,
+        "statuses": {
+          "200": 4150,
+          "201": 174,
+          "409": 36
+        },
+        "cpuAvg": 106,
+        "rssMaxMb": 327,
+        "phase": "saturare"
+      },
+      {
+        "connections": 400,
+        "requests": 4259,
+        "throughput": 284,
+        "p50": 1331,
+        "p95": 1995,
+        "p99": 2414,
+        "listP95": 1564,
+        "errors": 0,
+        "errorRate": 0,
+        "statuses": {
+          "200": 4052,
+          "201": 163,
+          "409": 44
+        },
+        "cpuAvg": 107,
+        "rssMaxMb": 353,
+        "phase": "saturare"
+      }
+    ],
+    "optimized": [
+      {
+        "connections": 10,
+        "requests": 7185,
+        "throughput": 479,
+        "p50": 20,
+        "p95": 34,
+        "p99": 42,
+        "listP95": 32,
+        "errors": 0,
+        "errorRate": 0,
+        "statuses": {
+          "200": 6836,
+          "201": 287,
+          "409": 62
+        },
+        "cpuAvg": 104,
+        "rssMaxMb": 285,
+        "phase": "nivel"
+      },
+      {
+        "connections": 50,
+        "requests": 7175,
+        "throughput": 478,
+        "p50": 104,
+        "p95": 151,
+        "p99": 174,
+        "listP95": 133,
+        "errors": 0,
+        "errorRate": 0,
+        "statuses": {
+          "200": 6814,
+          "201": 292,
+          "409": 69
+        },
+        "cpuAvg": 107,
+        "rssMaxMb": 292,
+        "phase": "nivel"
+      },
+      {
+        "connections": 100,
+        "requests": 7691,
+        "throughput": 513,
+        "p50": 185,
+        "p95": 297,
+        "p99": 373,
+        "listP95": 252,
+        "errors": 0,
+        "errorRate": 0,
+        "statuses": {
+          "200": 7316,
+          "201": 307,
+          "409": 68
+        },
+        "cpuAvg": 108,
+        "rssMaxMb": 318,
+        "phase": "nivel"
+      },
+      {
+        "connections": 200,
+        "requests": 6857,
+        "throughput": 457,
+        "p50": 419,
+        "p95": 641,
+        "p99": 842,
+        "listP95": 515,
+        "errors": 0,
+        "errorRate": 0,
+        "statuses": {
+          "200": 6542,
+          "201": 254,
+          "409": 61
+        },
+        "cpuAvg": 108,
+        "rssMaxMb": 329,
+        "phase": "saturare"
+      },
+      {
+        "connections": 400,
+        "requests": 6042,
+        "throughput": 403,
+        "p50": 925,
+        "p95": 1491,
+        "p99": 2010,
+        "listP95": 1080,
+        "errors": 0,
+        "errorRate": 0,
+        "statuses": {
+          "200": 5734,
+          "201": 238,
+          "409": 70
+        },
+        "cpuAvg": 109,
+        "rssMaxMb": 362,
+        "phase": "saturare"
+      }
+    ]
+  }
+}
