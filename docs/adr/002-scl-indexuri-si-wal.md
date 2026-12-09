@@ -33,7 +33,19 @@ Varianta „înainte” folosește aceleași date, fără aceste indexuri și cu
 
 Același workload pentru ambele variante: 60% listări cu filtre aleatoare, 20% detaliu de curs, 15% „Înscrierile mele”, 5% înscrieri. Am rulat 3 niveluri (10, 50, 100 de conexiuni) și 2 niveluri de saturare (200, 400), câte 15 secunde fiecare, cu 100 de utilizatori autentificați. Rezultatele complete sunt în `docs/capacity.md` și `load/results/`.
 
-Am rulat testul complet de două ori, în același mediu.
+### Pe MacBook (mediul principal, mediana a 3 rulări)
+
+| Conexiuni | Throughput înainte → după | p95 înainte → după | p95 listare înainte → după |
+|---:|---:|---:|---:|
+| 10 | 1519 → 2459 req/s (+62%) | 10 → 5 ms | 9 → 5 ms |
+| 50 | 1296 → 2203 req/s (+70%) | 62 → 45 ms | 42 → 22 ms |
+| 100 | 1106 → 1926 req/s (+74%) | 178 → 132 ms | 87 → 44 ms |
+| 200 | 965 → 1724 req/s (+79%) | 465 → 345 ms | 185 → 86 ms |
+| 400 | 864 → 1584 req/s (+83%) | 1140 → 815 ms | 385 → 169 ms |
+
+Pe laptop, câștigul crește cu sarcina, iar p95 la listare scade la jumătate sau mai puțin la toate nivelurile. Variația între cele 3 rulări a fost sub 2%.
+
+### Pe VM cloud cu 2 vCPU (experiment suplimentar, 2 rulări)
 
 | Conexiuni | Throughput înainte → după (rularea 1) | (rularea 2) | p95 înainte → după (rularea 1) | (rularea 2) |
 |---:|---:|---:|---:|---:|
@@ -43,9 +55,9 @@ Am rulat testul complet de două ori, în același mediu.
 | 200 | 410 → 491 req/s | 291 → 457 req/s | 700 → 655 ms | 967 → 641 ms |
 | 400 | 392 → 448 req/s | 284 → 403 req/s | 1420 → 1439 ms | 1995 → 1491 ms |
 
-Varianta optimizată are throughput mai mare în toate cele 10 comparații. La nivelurile de lucru (50 și 100 de conexiuni) câștigul de throughput e între +20% și +62%, iar p95 scade cu 11–31%. La 400 de conexiuni în rularea 1, p95 e practic egal: acolo serverul e saturat de CPU în ambele variante.
+Și aici varianta optimizată are throughput mai mare în toate cele 10 comparații, dar câștigul e mai mic și rulările variază mult (până la ~30%), pentru că VM-ul e partajat.
 
 ## Limite
 
-- Câștigul scade spre saturare. În ambele variante, procesul Node stă la ~100% CPU (un singur fir), deci blocajul se mută din baza de date în JavaScript: Sequelize construiește modele, iar fiecare cerere face 4–5 interogări (token, utilizator, listă, numărare, statutul meu). Următorii pași măsurabili ar fi varianta D și unirea verificării tokenului cu încărcarea utilizatorului într-o singură interogare.
-- Măsurătorile sunt din mediul descris în `docs/capacity.md` (mașină virtuală cloud cu 2 vCPU, partajată). Între cele două rulări, aceeași variantă a variat cu până la ~30% la același nivel, deci comparăm doar variante rulate în aceeași sesiune. Nu se compară cu valori obținute pe alte calculatoare. Pe laptopul echipei recomandăm cel puțin 3 rulări și raportarea medianei.
+- În ambele variante, procesul Node stă la ~100–120% CPU (practic un singur fir), deci după optimizare blocajul rămâne în JavaScript, nu în baza de date: Sequelize construiește modele, iar fiecare cerere face 4–5 interogări (token, utilizator, listă, numărare, statutul meu). Următorii pași măsurabili ar fi varianta D și unirea verificării tokenului cu încărcarea utilizatorului într-o singură interogare.
+- Măsurătorile sunt din mediile descrise în `docs/capacity.md`. Comparăm doar variante rulate pe aceeași mașină, în aceeași sesiune. Pe VM-ul cloud partajat, rulările au variat cu până la ~30%; pe MacBook, cu sub 2%. Nu se compară cu valori obținute pe alte calculatoare.

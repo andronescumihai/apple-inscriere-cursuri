@@ -63,7 +63,7 @@ npm test             # 36 de teste backend: unitare, integrare API+DB, negative,
 npm run coverage     # același set, cu raport statement/branch în coverage/
 npm run e2e          # compilează interfața și rulează fluxul complet în Chromium
 npm run con:demo     # 20 de cereri simultane pentru ultimul loc, cu verificare în DB
-npm run load         # testul de încărcare SCL (aproximativ 3 minute)
+npm run load         # testul de încărcare SCL (aproximativ 3 minute; rezultatele de pe MacBook sunt în load/results/mac-*)
 ```
 
 Pentru E2E, Playwright are nevoie o singură dată de browser: `npx playwright install chromium`.
