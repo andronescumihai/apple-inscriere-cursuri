@@ -20,13 +20,24 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const server = createServer(createApp({ db, config }));
   const url = await listen(server, config.port);
   console.log(`Aplicația Apple rulează la ${url} (bază de date: ${config.databaseStorage}, optimizat: ${config.dbOptimized})`);
+  let inFlight = 0;
+  server.on("request", (_request, response) => {
+    inFlight += 1;
+    response.once("close", () => { inFlight -= 1; });
+  });
   const shutdown = () => {
-    server.close(async () => {
-      await db.serializeWrite(() => null);
-      await db.close();
-      process.exit(0);
-    });
+    server.close();
     server.closeIdleConnections();
+    const startedAt = Date.now();
+    const exitWhenIdle = async () => {
+      if (inFlight > 0 && Date.now() - startedAt < 5000) {
+        setTimeout(exitWhenIdle, 50);
+        return;
+      }
+      await db.serializeWrite(() => null);
+      process.exit(0);
+    };
+    exitWhenIdle();
   };
   process.once("SIGINT", shutdown);
   process.once("SIGTERM", shutdown);
