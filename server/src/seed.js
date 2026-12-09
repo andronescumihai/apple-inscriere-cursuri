@@ -9,12 +9,17 @@ export const DEMO_ACCOUNTS = Object.freeze({
   student: { email: "student@apple.test", password: "Student123!", fullName: "Student Demo" },
 });
 
-const DEPARTMENTS = ["Informatică", "Matematică", "Economie", "Limbi străine", "Statistică", "Management", "Drept", "Psihologie"];
-const SUBJECTS = [
-  "Programare web", "Baze de date", "Inteligență artificială", "Securitate informatică", "Analiză de date",
-  "Algoritmi avansați", "Grafică pe calculator", "Rețele", "Cloud computing", "Etică digitală",
-  "Marketing online", "Finanțe personale", "Comunicare", "Antreprenoriat", "Statistică aplicată",
-];
+const SUBJECTS_BY_DEPARTMENT = {
+  "Informatică": ["Programare web", "Baze de date", "Inteligență artificială", "Securitate informatică", "Cloud computing", "Grafică pe calculator"],
+  "Matematică": ["Algebră liniară aplicată", "Teoria grafurilor", "Criptografie", "Optimizare", "Analiză numerică"],
+  "Economie": ["Microeconomie", "Economie comportamentală", "Finanțe personale", "Economia digitală"],
+  "Limbi străine": ["Engleză academică", "Germană pentru IT", "Spaniolă", "Comunicare interculturală"],
+  "Statistică": ["Statistică aplicată", "Analiză de date", "Vizualizarea datelor", "Sondaje și eșantionare"],
+  "Management": ["Antreprenoriat", "Managementul proiectelor", "Leadership", "Marketing online"],
+  "Drept": ["Dreptul tehnologiei", "Protecția datelor (GDPR)", "Proprietate intelectuală", "Drept comercial"],
+  "Psihologie": ["Psihologia învățării", "Ergonomie cognitivă", "Psihologie organizațională", "Etică digitală"],
+};
+const DEPARTMENTS = Object.keys(SUBJECTS_BY_DEPARTMENT);
 const LEVELS = ["introducere", "aplicații", "proiect", "seminar avansat"];
 const FIRST_NAMES = ["Ana", "Mihai", "Ioana", "Andrei", "Maria", "Răzvan", "Elena", "Vlad", "Irina", "Bogdan", "Diana", "Radu"];
 const LAST_NAMES = ["Popescu", "Ionescu", "Pop", "Dumitru", "Stan", "Stoica", "Gheorghe", "Matei", "Ciobanu", "Rusu"];
@@ -36,7 +41,8 @@ function buildCourses(count, random, now) {
   const courses = [];
   for (let index = 0; index < count; index += 1) {
     const department = DEPARTMENTS[index % DEPARTMENTS.length];
-    const subject = SUBJECTS[Math.floor(random() * SUBJECTS.length)];
+    const subjects = SUBJECTS_BY_DEPARTMENT[department];
+    const subject = subjects[Math.floor(random() * subjects.length)];
     const level = LEVELS[Math.floor(random() * LEVELS.length)];
     const roll = random();
     let opens = new Date(now.getTime() - 7 * DAY);
