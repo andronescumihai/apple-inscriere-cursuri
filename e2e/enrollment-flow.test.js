@@ -60,7 +60,7 @@ test("E2E: înscriere, listă de așteptare, anulare și promovare automată", a
   await ana.getByRole("link", { name: "Tehnologii Web" }).click();
   await ana.getByRole("button", { name: "Înscrie-te" }).click();
   await ana.getByText("Te-ai înscris la curs.").waitFor();
-  assert.equal(await ana.getByRole("img", { name: "1 din 1 locuri ocupate" }).count(), 1);
+  await ana.getByRole("img", { name: "1 din 1 locuri ocupate" }).waitFor();
 
   const ion = await signIn(browser, url, "ion@apple.test");
   await ion.getByRole("checkbox", { name: "Doar cu înscrieri deschise" }).click();
