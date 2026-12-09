@@ -1,0 +1,7 @@
+{
+  "all": true,
+  "include": ["server/src/**/*.js"],
+  "exclude": ["server/src/seed.js", "server/src/server.js"],
+  "reporter": ["text", "html", "json-summary"],
+  "report-dir": "coverage"
+}
