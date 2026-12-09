@@ -67,8 +67,9 @@ async function login(email, password) {
 
 async function sampleProcess(pid) {
   try {
-    const { stdout } = await run("ps", ["-o", "%cpu=,rss=", "-p", String(pid)]);
-    const [cpu, rss] = stdout.trim().split(/\s+/).map(Number);
+    const { stdout } = await run("ps", ["-o", "%cpu=,rss=", "-p", String(pid)], { env: { ...process.env, LC_ALL: "C" } });
+    const [cpu, rss] = stdout.trim().replace(/,/g, ".").split(/\s+/).map(Number);
+    if (!Number.isFinite(cpu) || !Number.isFinite(rss)) return null;
     return { cpu, rssMb: Math.round(rss / 1024) };
   } catch {
     return null;
