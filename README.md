@@ -99,8 +99,4 @@ docs/              cerințe, arhitectură, ADR, testare, capacitate, utilizarea 
 | Andronescu Mihai Alexandru | Interfața React, testul E2E, pachetul SCL (test de încărcare, optimizare, raport de capacitate) |
 | Brumaru Răzvan | Backend Express și Sequelize, autentificare, reguli de business, pachetul CON (strategia de concurență și testele ei) |
 
-Istoricul `git log` arată autorul fiecărei etape. Fișierul `.mailmap` leagă adresa provizorie a lui Răzvan de adresa lui reală (vezi secțiunea de mai jos).
-
-### Adresa de email a lui Răzvan în git
-
-Commit-urile lui Răzvan folosesc deocamdată adresa provizorie `razvan.brumaru@echipa-apple.local`. Înlocuiți `adresa-reala-razvan@exemplu.ro` din `.mailmap` cu adresa lui reală. `git log` și `git shortlog` vor afișa adresa corectă fără rescrierea istoricului.
+Istoricul `git log` arată autorul fiecărei etape.
